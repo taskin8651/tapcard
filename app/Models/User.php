@@ -90,4 +90,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class);
     }
+
+    public function digitalCards()
+{
+    return $this->hasMany(DigitalCard::class, 'user_id');
+}
 }

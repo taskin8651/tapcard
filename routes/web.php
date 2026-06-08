@@ -1,4 +1,13 @@
 <?php
+use App\Http\Controllers\Admin\DigitalCardsController;
+use App\Http\Controllers\Frontend\CardPublicController;
+
+Route::get('/card/{slug}', [CardPublicController::class, 'show'])->name('card.public.show');
+Route::get('/card/{slug}/contact', [CardPublicController::class, 'downloadContact'])->name('card.public.contact');
+Route::post('/card/{slug}/lead', [CardPublicController::class, 'storeLead'])->name('card.public.lead');
+Route::post('/card/{slug}/click', [CardPublicController::class, 'trackClick'])->name('card.public.click');
+
+
 
 Route::redirect('/', '/login');
 Route::get('/home', function () {
@@ -28,7 +37,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'namespace' => 'Admin', 'mi
     // Audit Logs
     Route::resource('audit-logs', 'AuditLogsController', ['except' => ['create', 'store', 'edit', 'update', 'destroy']]);
 
+    Route::resource('digital-cards', DigitalCardsController::class);
     
+     Route::resource('card-leads', CardLeadsController::class)->only(['index', 'show', 'destroy']);
+    Route::resource('card-views', CardViewsController::class)->only(['index', 'show', 'destroy']);
+    Route::resource('card-clicks', CardClicksController::class)->only(['index', 'show', 'destroy']);
 });
 Route::group(['prefix' => 'profile', 'as' => 'profile.', 'namespace' => 'Auth', 'middleware' => ['auth']], function () {
     // Change password

@@ -108,6 +108,76 @@
             </div>
         @endcan
 
+        {{-- DIGITAL CARD MANAGEMENT GROUP --}}
+@can('digital_card_access')
+    @php
+        $dcActive = request()->is('admin/digital-cards*')
+            || request()->is('admin/card-leads*')
+            || request()->is('admin/card-views*')
+            || request()->is('admin/card-clicks*');
+    @endphp
+
+    <div x-data="{ open: {{ $dcActive ? 'true' : 'false' }} }">
+
+        <button type="button"
+                @click="open = !open"
+                data-tooltip="Digital Cards"
+                class="nav-link nav-group-btn {{ $dcActive ? 'active' : '' }}">
+
+            <div class="nav-group-left">
+                <i class="fas fa-id-card nav-icon"></i>
+                <span class="nav-label">Digital Card Management</span>
+            </div>
+
+            <i class="fas fa-chevron-right chevron"
+               :style="open ? 'transform:rotate(90deg)' : ''"></i>
+        </button>
+
+        <div class="submenu"
+             x-show="open"
+             x-transition:enter="transition ease-out duration-150"
+             x-transition:enter-start="opacity-0 -translate-y-1"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-100"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-1">
+
+            @can('digital_card_access')
+                <a href="{{ route('admin.digital-cards.index') }}"
+                   class="sub-link {{ request()->is('admin/digital-cards*') ? 'active' : '' }}">
+                    <i class="fas fa-address-card"></i>
+                    Digital Cards
+                </a>
+            @endcan
+
+            @can('card_lead_access')
+                <a href="{{ route('admin.card-leads.index') }}"
+                   class="sub-link {{ request()->is('admin/card-leads*') ? 'active' : '' }}">
+                    <i class="fas fa-user-plus"></i>
+                    Card Leads
+                </a>
+            @endcan
+
+            @can('card_view_access')
+                <a href="{{ route('admin.card-views.index') }}"
+                   class="sub-link {{ request()->is('admin/card-views*') ? 'active' : '' }}">
+                    <i class="fas fa-eye"></i>
+                    Card Views
+                </a>
+            @endcan
+
+            @can('card_click_access')
+                <a href="{{ route('admin.card-clicks.index') }}"
+                   class="sub-link {{ request()->is('admin/card-clicks*') ? 'active' : '' }}">
+                    <i class="fas fa-mouse-pointer"></i>
+                    Card Clicks
+                </a>
+            @endcan
+
+        </div>
+    </div>
+@endcan
+
         <div class="nav-divider"></div>
 
         <p class="sidebar-section-title compact nav-label">Account</p>
