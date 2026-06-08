@@ -24,7 +24,7 @@ class CardPublicController extends Controller
             'referer'         => $request->headers->get('referer'),
         ]);
 
-        return view('frontend.cards.show', compact('card'));
+        return view('frontend.show', compact('card'));
     }
 
     public function downloadContact(Request $request, $slug)

@@ -11,7 +11,7 @@ class CardLeadsController extends Controller
     {
         $cardLeads = CardLead::with('digitalCard')
             ->latest()
-            ->paginate(20);
+            ->get();
 
         return view('admin.cardLeads.index', compact('cardLeads'));
     }

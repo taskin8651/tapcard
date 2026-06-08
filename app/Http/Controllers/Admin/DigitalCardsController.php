@@ -49,9 +49,9 @@ class DigitalCardsController extends Controller
             'facebook'        => 'nullable|string|max:255',
             'youtube'         => 'nullable|string|max:255',
             'brand_color'     => 'nullable|string|max:20',
-            'company_logo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'cover_photo'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'company_logo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5000',
+            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5000',
+            'cover_photo'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5000',
         ]);
 
         $data = $request->except(['company_logo', 'profile_picture', 'cover_photo']);
@@ -115,9 +115,9 @@ class DigitalCardsController extends Controller
             'facebook'        => 'nullable|string|max:255',
             'youtube'         => 'nullable|string|max:255',
             'brand_color'     => 'nullable|string|max:20',
-            'company_logo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'cover_photo'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'company_logo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5000',
+            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5000',
+            'cover_photo'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5000',
         ]);
 
         $data = $request->except(['company_logo', 'profile_picture', 'cover_photo']);

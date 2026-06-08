@@ -37,6 +37,19 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'namespace' => 'Admin', 'mi
     // Audit Logs
     Route::resource('audit-logs', 'AuditLogsController', ['except' => ['create', 'store', 'edit', 'update', 'destroy']]);
 
+     Route::delete('digital-cards/destroy', [DigitalCardsController::class, 'massDestroy'])
+        ->name('digital-cards.massDestroy');
+
+    Route::delete('card-leads/destroy', [CardLeadsController::class, 'massDestroy'])
+        ->name('card-leads.massDestroy');
+
+    Route::delete('card-views/destroy', [CardViewsController::class, 'massDestroy'])
+        ->name('card-views.massDestroy');
+
+    Route::delete('card-clicks/destroy', [CardClicksController::class, 'massDestroy'])
+        ->name('card-clicks.massDestroy');
+
+        
     Route::resource('digital-cards', DigitalCardsController::class);
     
      Route::resource('card-leads', CardLeadsController::class)->only(['index', 'show', 'destroy']);

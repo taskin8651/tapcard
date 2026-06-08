@@ -11,7 +11,7 @@ class CardClicksController extends Controller
     {
         $cardClicks = CardClick::with('digitalCard')
             ->latest()
-            ->paginate(30);
+            ->get();
 
         return view('admin.cardClicks.index', compact('cardClicks'));
     }
